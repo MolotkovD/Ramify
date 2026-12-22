@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Ramify fixture: target</title>
+  <style>
+    body { font: 1rem system-ui; margin: 0 auto; max-width: 46rem; padding: 0 1rem; }
+    header { position: sticky; top: 0; background: #e3f6e8; padding: .5rem; }
+    h1 { margin: 0 0 .25rem; font-size: 1.25rem; }
+    #scroll p { min-height: 7rem; border-top: 1px solid #aca; padding-top: .5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Target <small>(<span id="host"></span>)</small></h1>
+    <p>Target ticks: <output id="ticks">0</output></p>
+    <label>Target text <input type="text" autocomplete="off"></label>
+  </header>
+  <main>
+    <p><a href="/">Same-host source</a> · <a href="__OTHER_ORIGIN__/">Other-host source</a></p>
+    <img src="/target-image.svg" width="144" height="72" alt="Target resource">
+    <div id="scroll"></div>
+  </main>
+  <script>
+    document.getElementById("host").textContent = location.host;
+    const ticks = document.getElementById("ticks");
+    let tick = 0;
+    setInterval(() => { ticks.textContent = ++tick; }, 250);
+    const scroll = document.getElementById("scroll");
+    for (let i = 1; i <= 24; i++) {
+      const row = document.createElement("p");
+      row.textContent = `Target scroll marker ${i}`;
+      scroll.append(row);
+    }
+  </script>
+</body>
+</html>

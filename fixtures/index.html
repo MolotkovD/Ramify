@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Ramify fixture: source</title>
+  <style>
+    body { font: 1rem system-ui; margin: 0 auto; max-width: 46rem; padding: 0 1rem; }
+    header { position: sticky; top: 0; background: #e4f1ff; padding: .5rem; }
+    h1 { margin: 0 0 .25rem; font-size: 1.25rem; }
+    li { margin-block: .4rem; }
+    #scroll p { min-height: 7rem; border-top: 1px solid #aac; padding-top: .5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Source <small>(<span id="host"></span>)</small></h1>
+    <p>Source ticks: <output id="ticks">0</output></p>
+    <label>Source text <input type="text" autocomplete="off"></label>
+  </header>
+  <main>
+    <ul>
+      <li><a href="/target.html">Same-host target (normal link)</a></li>
+      <li><a href="__OTHER_ORIGIN__/target.html">Other-host target (normal link)</a></li>
+      <li><a href="/target.html"><img src="/image.svg" width="144" height="72"
+        alt="Target (image link)"></a></li>
+      <li><a href="#below">Jump to lower anchor</a></li>
+      <li><a href="/target.html" target="_blank" rel="noopener">New tab (target=_blank)</a></li>
+      <li><button type="button" id="popup">Open window (window.open)</button></li>
+      <li><button type="button" id="spa">Run pushState</button> URL state: <output id="state"></output></li>
+      <li><a href="/redirect">Same-host redirect</a></li>
+      <li><a href="/redirect-cross-host">Other-host redirect (still loopback)</a></li>
+      <li><a href="/slow">Slow document</a></li>
+    </ul>
+    <label>Fixture select <select><option>First</option><option>Second</option></select></label>
+    <form method="post" action="/submit">
+      <input type="hidden" name="fixture" value="accepted">
+      <button type="submit">Submit POST</button>
+    </form>
+    <p><iframe title="Fixture iframe" src="/frame" width="250" height="70"></iframe></p>
+    <div id="scroll"></div>
+    <p id="below">
+      Lower anchor · <a href="/target.html">Same-host target (lower drag link)</a>
+    </p>
+  </main>
+  <script>
+    document.getElementById("host").textContent = location.host;
+    const ticks = document.getElementById("ticks");
+    let tick = 0;
+    setInterval(() => { ticks.textContent = ++tick; }, 250);
+    document.getElementById("popup").addEventListener("click", () => {
+      window.open("/target.html", "_blank", "popup");
+    });
+    const showState = () => {
+      document.getElementById("state").textContent = location.search || "(initial)";
+    };
+    document.getElementById("spa").addEventListener("click", () => {
+      const step = Number(new URLSearchParams(location.search).get("spa")) || 0;
+      history.pushState(null, "", `?spa=${step + 1}${location.hash}`);
+      showState();
+    });
+    addEventListener("popstate", showState);
+    showState();
+    const scroll = document.getElementById("scroll");
+    for (let i = 1; i <= 24; i++) {
+      const row = document.createElement("p");
+      row.textContent = `Source scroll marker ${i}`;
+      scroll.append(row);
+    }
+  </script>
+</body>
+</html>

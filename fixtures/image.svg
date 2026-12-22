@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="72" viewBox="0 0 144 72">
+  <rect x="1" y="1" width="142" height="70" rx="8" fill="#e4f1ff" stroke="#285987"/>
+  <text x="72" y="41" text-anchor="middle" font-family="sans-serif" font-size="16"
+    fill="#123d68">Fixture image</text>
+</svg>

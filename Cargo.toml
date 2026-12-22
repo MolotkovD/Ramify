@@ -1,0 +1,19 @@
+[package]
+name = "Ramify"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "ramify"
+
+[features]
+gui = ["dep:gpui", "dep:gpui_platform"]
+browser = ["gui", "dep:cef", "dep:image"]
+
+[dependencies]
+gpui = { version = "=0.3.0", default-features = false, optional = true }
+gpui_platform = { version = "=0.3.0", default-features = false, features = ["wayland", "x11"], optional = true }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+cef = { version = "=158.1.1", default-features = false, features = ["sandbox"], optional = true }
+image = { version = "=0.25.10", default-features = false, optional = true }
